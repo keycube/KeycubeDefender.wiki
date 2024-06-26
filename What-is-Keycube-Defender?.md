@@ -1,4 +1,4 @@
-<t2>What is Keycube Defender?</t2>
+# What is Keycube Defender?
 
 <p>
 Keycube Defender is a game made with Unreal Engine 5. The game has the purpose teaching people how to use the Keycube, a new input system for computers design to allow usage while in movement to fight against a sedentary lifestyle. 
