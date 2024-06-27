@@ -1,0 +1,160 @@
+This is a compendium of the game's classes and what they do. For a tutorial on how to use them, please go to the tutorial section [WIP]
+
+# Letters
+The letters are a simple actor with a sprite which the ships used to visually represent the words.
+### SetSprite()
+Gets a sprite from the ** GetSpriteFromTable()** function and applies it to the actor’s sprite component.
+### GetSpriteFromTable()
+Uses the actor’s current letter variable to fetch a sprite from a DataTable
+### SetLetter(FName Letter)
+Sets the actor’s current letter variable
+### Highlight() / Unhighlight() / PrimaryTargetHighlight() / Hide()
+Changes the sprite component’s color to visually show the state of the letter.
+
+
+ 
+# Ship
+The ships are the enemy in the game. They use a projectile movement to have a constant forward speed, sprites to visually represent if they are targeted and a holder where the letters are going to be attached as child actors.
+### Initialize()
+Sets the base variables that needs to be applied before the ship is fully spawned
+
+### SetWord(FString Word)
+Sets the word associated to this ship, calls the function to spawn the letters and sets the next letter to be targeted to the 1st one in the list
+
+### SpawnLetters()
+Sets the size of the letters background and spawn them at an equal distance from one another, using the middle of the letter’s holder as a reference point to set the locations. Also registers the letters as child components of the ship.
+
+### Untargeted()
+Resets the state of the letters and the target markers.
+
+### Hit(FName Letter)
+Checks if the letter given results in a good or a bad hit. If it results in a good hit, it advances the current letter index (index that tells which letter is next to be hit) to the next one or launches the destroy sequence if it was the last. It also highlights the letter at that new index.
+
+### ShipDestroyed()
+Broadcasts the event for the destruction of this ship (used in other classes) and gives feedback of the ship’s destruction.
+### SetShipSpeed(float Modifier)
+Sets the speed of the ship.
+
+### SetMainTarget
+Applies modifications when this ship becomes the main target (markers appear and the ship is placed on top of the other ones so it is never hidden)
+ 
+# Lane
+A lane is a point where the ship can spawn. They are dynamically spawned at the beginning of the game from the LaneHolder. Positions and number of those lanes are set in the LaneHolder as well . They also handle the spawning of the ships at their location.
+
+### SpawnShip(TSubclassOf<AKCD_Ship> Ship, int WordIndex, FString Word, float SpeedModifier)
+This function is what handles the spawning of the ship. It uses a deferred spawn for the ship blueprint it was fed with and initializes it with the other variables the function received (the word, the index of this word and the speed modifier). Once the ship’s parameters are set, it finishes the ship’s spawning process.
+ 
+WaveManager
+The WaveManager class handles the wave data and the wave itself. It reads the wave data from a data table for each wave and uses the info to spawn the ships required and with the data they need. It also handles the list of ships alive, a way to get those ships and the handling of the list of available words
+
+### BeginPlay()
+Collects data that will be required during the game like the game mode and the LaneHolder. Also launches the first wave.
+
+### EndPlay()
+The EndPlay function has been implemented to stop all timers at the end of the game so events wouldn’t be called after the object’s destruction
+
+### PrepareShip(int ShipTier)
+Fetches an available word in the words data table and mark in as unavailable. Once a word is found, we get a random lane from which the ship will be spawned. We then tell this lane to spawn the ship with our data, which returns a reference to the ship that we add to the list of ships alive. We subscribe to the ship’s destruction event and broadcast the ShipSpawn event to notify the other classes.
+
+### NextWave()
+Advances the current wave index and sets up a timer to launch the PlayWaveSequence() in a loop after some time.
+### PlayWaveSequence()
+Uses the CurrentWaveData to send which ship is to be spawned to the PrepareShip function. The ship’s tier is randomly selected in the possible tiers of the wave, the number of ships to spawn of the tier chosen is then decremented.
+
+### ReadCurrentWaveData(int WaveIndex)
+Uses the WaveData data table to read the info about the wave and fills the CurrenWaveData struct that will be used by the other classes
+
+### RemoveShip(AKCD_Ship* Ship)
+Removes the ship from the list of ships alive and sets the word it was using as available. Once the last ship has been removed, it calls the next wave
+
+### FetchRandomLane()
+Returns a random lane from the LaneHolder
+
+### ShipCrashed()
+Function called when a ship has crashed into the city
+
+### GetValidShips(FName Letter)
+Returns a list of every valid ship who’s next letter to hit is the one we seek.
+ 
+# Keys
+The Keys class is a class that handles the individual keys on the cube. They only handle the visual parts.
+
+### BeginPlay()
+Sets the key’s letter and the dynamic material
+
+### KeyPressed_Keys()
+Changes the color of the key and change it into a “held down” state
+
+### KeyReleased_Keys()
+If the key has the highlight state, highlight it, otherwise, return it to its base color.
+
+### HighlightKey()
+If the key is not held down, changes the color of the key to a highlighted color
+
+### UnhighlightKey()
+If the key is hot held down, return it to its base color.
+ 
+# Cube
+The cube is the player pawn of this game. It handles player inputs and what they do in the game world. It is also what manages the targeting system and the points.
+
+### BeginPlay()
+Subscribes to the KeyPress event of the player controller, sets up a few variables required later and fills up a map of the keys
+
+### FillKeyMap()
+Gets all child actors of the cube. If a cast to the Keys class returns true, associates the Key’s letter to the Key object in a TMap;
+
+### KeyPress(FKey key)
+Gives feedbacks of the key press and tries to hit a target. When the key is pressed, we call the NewTargets function to fill our current target and primary target variables, we then try to hit each ones. We get a list of ships missed by the hit and removes those ships from the secondary targets list. We update the key’s highlight and broadcast a change in score.
+
+### KeyRelease(FKey key)
+Gives feedback of the key released
+
+### RemoveTarget(AKCD_Ship* Ship)
+If it isn’t the primary target, removes the ship from the targets list and unsubscribe from the delegates. If it is the primary target, checks if it is dead and removes it from the targets if it is, then tries to get a new primary target.
+
+### TranslateKeys(TArray<FName> KeysToTranslate)
+Takes the FName of the letters and translates them to FKeys
+### UpdateHighlight()
+We fetch the possible letters to hit from the target list and then use the keys TMap association to highlight the matching keys. We also check if a key is no longuer present in the KeysToHighlight and call a function to unhighlight them.
+
+### FindPrimaryTarget()
+Checks the list of possible targets and sets the lowest one (closest to the city) as the primary target.
+
+### ShipDestroyed(AKCD_Ship* Ship)
+Called when a ship is destroyed. Adds score and removes the ship from the target list.
+
+### HighlightKeys(TArray<FKey> keysToHighlight)
+Gives the highlight visual feedback and fills the HighlightedKeys list
+
+### UnhighlightKeys(TArray<FKey> KeysToUnHighlight)
+Removes the highlight visual feedback and removes the keys from the HighlightedKeys list
+
+### UpdateMultiplicator(bool Success)
+Increment or resets the multiplicators according to the Success variable
+
+### NewTargets(const TArray<AKCD_Ship*>& ShipList)
+Subscribes to the new ship’s destruction event and adds them to the target list. If no primary target is set, calls the function to find one.
+
+### GetCurrentTargets()
+Returns the list of targets
+ 
+# GameMode
+Only modifications made to Unreal’s base game mode was the addition of a reference for the LaneHolder and the WaveManager (called ShipSpawner since it englobes all the ships datas)
+
+**The references are set in the BP of this class
+
+### GetShipSpawner()
+Returns the WaveManager reference.
+
+###  GetLaneHolder()
+Returns the LaneHolder reference.
+ 
+# PlayerController
+Only modifications done to Unreal’s base PlayerController is the addition of two events for the key press and release. Those events are called from the BP of this class.
+
+### HandleKeyPressedDelegate(FKey key)
+Handle of the KeyPressed delegate. Calls the KeyPressed event
+
+### HandleKeyReleasedDelegate(FKey key)
+Handle of the KeyReleaseddelegate. Calls the KeyReleasedevent
+
