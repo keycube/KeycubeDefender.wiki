@@ -44,7 +44,7 @@ A lane is a point where the ship can spawn. They are dynamically spawned at the 
 ### SpawnShip(TSubclassOf<AKCD_Ship> Ship, int WordIndex, FString Word, float SpeedModifier)
 This function is what handles the spawning of the ship. It uses a deferred spawn for the ship blueprint it was fed with and initializes it with the other variables the function received (the word, the index of this word and the speed modifier). Once the ship’s parameters are set, it finishes the ship’s spawning process.
  
-WaveManager
+# WaveManager
 The WaveManager class handles the wave data and the wave itself. It reads the wave data from a data table for each wave and uses the info to spawn the ships required and with the data they need. It also handles the list of ships alive, a way to get those ships and the handling of the list of available words
 
 ### BeginPlay()
