@@ -2,17 +2,26 @@ This is a compendium of the game's classes and what they do. For a tutorial on h
 
 # Letters
 The letters are a simple actor with a sprite which the ships used to visually represent the words.
+
 ### SetSprite()
 Gets a sprite from the ** GetSpriteFromTable()** function and applies it to the actor’s sprite component.
+
 ### GetSpriteFromTable()
 Uses the actor’s current letter variable to fetch a sprite from a DataTable
+
+### ToHex(FString letter)
+Returns the hex code of the letter, making it possible to fetch symbols from the data table
+
 ### SetLetter(FName Letter)
 Sets the actor’s current letter variable
+
 ### Highlight() / Unhighlight() / PrimaryTargetHighlight() / Hide()
 Changes the sprite component’s color to visually show the state of the letter.
 
+# LetterAssociation
+Struct to associate a letter to a sprite
 
- 
+
 # Ship
 The ships are the enemy in the game. They use a projectile movement to have a constant forward speed, sprites to visually represent if they are targeted and a holder where the letters are going to be attached as child actors.
 ### Initialize()
@@ -45,6 +54,25 @@ Sets the speed of the ship.
 ### SetMainTarget
 Applies modifications when this ship becomes the main target (markers appear and the ship is placed on top of the other ones so it is never hidden)
  
+# LaneHolder
+Actor that spawns and hold the lanes. Also takes care of the ship crashing event.
+
+### SpawnLanes()
+Spawns the lanes according to the map width and height specified in the variables
+
+### FillLanes()
+Fill the lane holder list of lanes
+
+### OnOverlap(AActor* MyActor, AActor* OtherActor)
+Handles the overlap event and calls the **CityDestroy()** function. Also broadcasts the event of the city's destruction
+
+### CityDestroy()
+Feedback of the city's destruction. Calls the **SpawnExplosion(FVector Location, int OffsetIndex)** function
+
+### SpawnExplosion(FVector Location, int OffsetIndex)
+Spawns explosions
+
+
 # Lane
 A lane is a point where the ship can spawn. They are dynamically spawned at the beginning of the game from the LaneHolder. Positions and number of those lanes are set in the LaneHolder as well . They also handle the spawning of the ships at their location.
 
@@ -113,8 +141,8 @@ The cube is the player pawn of this game. It handles player inputs and what they
 ### BeginPlay()
 Subscribes to the KeyPress event of the player controller, sets up a few variables required later and fills up a map of the keys
 
-### FillKeyMap()
-Gets all child actors of the cube. If a cast to the Keys class returns true, associates the Key’s letter to the Key object in a TMap;
+### ShipDestroyed(AKCD_Ship* ship)
+Effect of the ship's destruction for the cube. Mostly just interacts with the score
 
 ### KeyPress(FKey key)
 Gives feedbacks of the key press and tries to hit a target. When the key is pressed, we call the NewTargets function to fill our current target and primary target variables, we then try to hit each ones. We get a list of ships missed by the hit and removes those ships from the secondary targets list. We update the key’s highlight and broadcast a change in score.
@@ -151,8 +179,17 @@ Subscribes to the new ship’s destruction event and adds them to the target lis
 ### GetCurrentTargets()
 Returns the list of targets
  
+# GameUI
+Class used for the main menu. It's only difference with the base widget class is the generation of a random identifier for the users.
+
+### WriteNewUser()
+Writes a randomly generated tag to the stats files
+
+### GenerateUser()
+Generates a random tag to create a link between the stats and a player
+
 # GameMode
-Only modifications made to Unreal’s base game mode was the addition of a reference for the LaneHolder and the WaveManager (called ShipSpawner since it englobes all the ships datas)
+Only modifications made to Unreal’s base game mode was the addition of a reference for the LaneHolder and the WaveManager (called ShipSpawner since it englobes all the ships datas) and the CubeVisual (from the KVA plugin).
 
 **The references are set in the BP of this class
 
@@ -260,6 +297,8 @@ Returns the current index
 ### AdvanceIndex()
 Advances the index if it can and calls the feedback functions
 
+# PlayerScore
+Struct containing the score and the name of a player
 
 
 
