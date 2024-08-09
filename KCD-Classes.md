@@ -18,8 +18,14 @@ The ships are the enemy in the game. They use a projectile movement to have a co
 ### Initialize()
 Sets the base variables that needs to be applied before the ship is fully spawned
 
+### Initialize(FString NewWord, int NewWordIndex, float SpeedModifier)
+Sets the ship's parameters
+
 ### SetWord(FString Word)
 Sets the word associated to this ship, calls the function to spawn the letters and sets the next letter to be targeted to the 1st one in the list
+
+### EditDistance()
+Distance between what was written and the required word
 
 ### SpawnLetters()
 Sets the size of the letters background and spawn them at an equal distance from one another, using the middle of the letter’s holder as a reference point to set the locations. Also registers the letters as child components of the ship.
@@ -28,10 +34,11 @@ Sets the size of the letters background and spawn them at an equal distance from
 Resets the state of the letters and the target markers.
 
 ### Hit(FName Letter)
-Checks if the letter given results in a good or a bad hit. If it results in a good hit, it advances the current letter index (index that tells which letter is next to be hit) to the next one or launches the destroy sequence if it was the last. It also highlights the letter at that new index.
+Checks if the letter given results in a good or a bad hit. If it results in a good hit, it advances the current letter index (index that tells which letter is next to be hit) to the next one or launches the destroy sequence if it was the last. It also highlights the letter at that new index. Also gives Primary and secondary target feedback
 
 ### ShipDestroyed()
 Broadcasts the event for the destruction of this ship (used in other classes) and gives feedback of the ship’s destruction.
+
 ### SetShipSpeed(float Modifier)
 Sets the speed of the ship.
 
@@ -165,7 +172,7 @@ Handle of the KeyPressed delegate. Calls the KeyPressed event
 Handle of the KeyReleaseddelegate. Calls the KeyReleasedevent
 
 # WordDictionnary
-Structure containing lists of words and the tier they belong to
+Struct containing lists of words and the tier they belong to
 
 # TypingWidget
 class for the widget used in the sentence test
@@ -198,6 +205,67 @@ Removes "current target" feedback to the specified index
 
 ### RemoveMarker(int index)
 Removes both beginning and ending markers
+
+# TypingStats
+Struct containing data of the user's inputs. Used for the research.
+
+# Sentence
+Actor handling the typing and it's effect on the sentence (not the feedback) during the typing test
+
+### SetSentence(FString Sentence)
+Set the current sentence and resets the variables used for it's handling. Also broadcasts that the sentence has been changed
+
+### DivideLetters()
+Divides the sentence in an array of letters and stores them in the LettersInstances variable
+
+### Hit(FName Letter)
+Tries to type the next letter and returns if the hit was successful. Also handles a part of the stats since this is where the inputs are used
+
+### Backspace()
+Deletes the last character entered
+
+### EditDistance()
+Distance between the wanted sentence and what was written
+
+### WordsFromString()
+Divides the sentence into individual words. Makes the handling of the sentence somewhat easier
+
+### SentenceComplete()
+Gathers the stats of this sentence for the data file and calls the write function for it. End the test if the required amount of sentences were completed. If not, starts a new sentence and broadcast the completion of the sentence.
+
+### FetchNewSentence()
+Fetches a random sentence in the sentence file
+
+### WriteStats(FString RowName, FKCD_TypingStats Stat)
+Writes the specified stat to the stat file
+
+###TestOver()
+Writes the average stats of the test, broadcasts the end of the test and destroy the actor
+
+### HighlightCurrent()
+Highlight the current letter on the cube
+
+### UnhighlightCurrent()
+Removes the highlight of the current letter on the cube
+
+### KeyPress(FKey KeyParam)
+Tells the cube to send the typing feedback on the letter
+
+### AverageStats()
+Returns an average of the test's stats
+
+### GetCurrentIndex()
+Returns the current index
+
+### AdvanceIndex()
+Advances the index if it can and calls the feedback functions
+
+
+
+
+
+
+
 
 
 
