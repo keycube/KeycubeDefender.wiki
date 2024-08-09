@@ -1,10 +1,6 @@
 This is a compendium of the game's classes and what they do. For a tutorial on how to use them, please go to the tutorial section [WIP]
 
-# KCD
-These are the classes for the Keycube Defender game. Classes for the Keycube Visual Aid will be in another section.
-
-
-## Letters
+# Letters
 The letters are a simple actor with a sprite which the ships used to visually represent the words.
 ### SetSprite()
 Gets a sprite from the ** GetSpriteFromTable()** function and applies it to the actor’s sprite component.
@@ -17,7 +13,7 @@ Changes the sprite component’s color to visually show the state of the letter.
 
 
  
-## Ship
+# Ship
 The ships are the enemy in the game. They use a projectile movement to have a constant forward speed, sprites to visually represent if they are targeted and a holder where the letters are going to be attached as child actors.
 ### Initialize()
 Sets the base variables that needs to be applied before the ship is fully spawned
@@ -42,7 +38,7 @@ Sets the speed of the ship.
 ### SetMainTarget
 Applies modifications when this ship becomes the main target (markers appear and the ship is placed on top of the other ones so it is never hidden)
  
-## Lane
+# Lane
 A lane is a point where the ship can spawn. They are dynamically spawned at the beginning of the game from the LaneHolder. Positions and number of those lanes are set in the LaneHolder as well . They also handle the spawning of the ships at their location.
 
 ### SpawnShip(TSubclassOf<AKCD_Ship> Ship, int WordIndex, FString Word, float SpeedModifier)
@@ -80,7 +76,7 @@ Function called when a ship has crashed into the city
 ### GetValidShips(FName Letter)
 Returns a list of every valid ship who’s next letter to hit is the one we seek.
  
-## Keys
+# Keys
 The Keys class is a class that handles the individual keys on the cube. They only handle the visual parts.
 
 ### BeginPlay()
@@ -98,7 +94,7 @@ If the key is not held down, changes the color of the key to a highlighted color
 ### UnhighlightKey()
 If the key is hot held down, return it to its base color.
  
-## Cube
+# Cube
 The cube is the player pawn of this game. It handles player inputs and what they do in the game world. It is also what manages the targeting system and the points.
 
 ### BeginPlay()
@@ -142,7 +138,7 @@ Subscribes to the new ship’s destruction event and adds them to the target lis
 ### GetCurrentTargets()
 Returns the list of targets
  
-## GameMode
+# GameMode
 Only modifications made to Unreal’s base game mode was the addition of a reference for the LaneHolder and the WaveManager (called ShipSpawner since it englobes all the ships datas)
 
 **The references are set in the BP of this class
@@ -153,7 +149,7 @@ Returns the WaveManager reference.
 ###  GetLaneHolder()
 Returns the LaneHolder reference.
  
-## PlayerController
+# PlayerController
 Only modifications done to Unreal’s base PlayerController is the addition of two events for the key press and release. Those events are called from the BP of this class.
 
 ### HandleKeyPressedDelegate(FKey key)
