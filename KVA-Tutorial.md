@@ -48,8 +48,8 @@ Add this player controller in a game mode BP and apply it in the world settings
 You can now go to, for example, the level blueprint and bind the events for the press and release of the keys to the cube's feedback function
 
 ![image](https://github.com/user-attachments/assets/d5993460-540e-470b-88e8-d9cbb7faf625)
-![image](https://github.com/user-attachments/assets/8ff3e1d5-c031-430a-8074-0f7e320aeb0e)
 ![image](https://github.com/user-attachments/assets/e1315b2e-aaf3-4946-9fe8-387bb09b0aa6)
+![image](https://github.com/user-attachments/assets/8ff3e1d5-c031-430a-8074-0f7e320aeb0e)
 
 The cube should now give feedback for any key that is pressed. (Do not forget to also bind the event for the releasing of the key to remove the feedback)
 
