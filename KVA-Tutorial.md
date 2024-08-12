@@ -103,6 +103,9 @@ This is another level where the keys are displayed in front of the camera. Click
 Entering a key that is already present will exchange the two key's position
 
 ![image](https://github.com/user-attachments/assets/331959e7-afbc-4efc-acbd-41209be4d919)
+
+Once all the changes are made, pressing the "save" button will save the config to a text file in the content folder
+
 ![image](https://github.com/user-attachments/assets/e030439d-8813-406a-ae3c-068b4fd7c27d)
 
 
