@@ -108,4 +108,7 @@ Once all the changes are made, pressing the "save" button will save the config t
 
 ![image](https://github.com/user-attachments/assets/e030439d-8813-406a-ae3c-068b4fd7c27d)
 
+If a layout file is found during the cube spawn, it will load it
+
+![image](https://github.com/user-attachments/assets/337a7e42-7db9-4056-937d-d389359adb08)
 
