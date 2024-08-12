@@ -16,3 +16,17 @@ Once this new WordBank is created and filled, we must change it in the WaveManag
 
 ![image](https://github.com/keycube/KeycubeDefender/assets/71521782/66223819-7257-4409-b02f-2e1995bdfc54)
 
+
+# Using the KVA Plugin
+The KVA plugin is designed to be used in multiple projects as a visual aid for those who are using the keycube. Here is a quick run trough on how to integrate and use it
+
+
+
+
+
+
+
+
+
+
+
