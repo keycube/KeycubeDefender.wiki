@@ -77,3 +77,32 @@ To unhighlight a key, we do the same with the Unhighlight function.
 It is possible to customize the feedback colours by going into the BP_KVA_Keys blueprint and searching for the variables section.
 
 ![image](https://github.com/user-attachments/assets/06f4ed61-1f7b-4568-9e8c-1f17cdd83fd4)
+
+# Options
+The cube has a few options that can be modified directly in the game. These options are accessible from the WBP_CubeOption widget. It can be added to any menu, but the options might require the cube (or the map) to be reloaded to apply those changes. 
+
+This will add the menu to the viewport : 
+![image](https://github.com/user-attachments/assets/18c0e732-2194-4a0f-ad2e-47ac38f38e6e)
+![image](https://github.com/user-attachments/assets/2ded43de-f021-4f54-ad86-71857ee5f3c1)
+
+this menu gives access to a few options, like the options to have the cube or not (The cube will be set to invisible) or the option to disable the feedbacks.
+
+One of the major option is the one to change the cube type. For now, there are 2 types of cube which can be selected when pressing the "Change type" button
+
+it will open another level where the cubes are displayed. Clicking on a cube and pressing "confirm" will set this cube as the one to spawn.
+
+(**ADD IMAGE AFTER FIXING NONE KEYS)
+
+The other major option is the one to change the cube layout.
+This is another level where the keys are displayed in front of the camera. Clicking on a key will select it and display the key change prompt.
+
+![image](https://github.com/user-attachments/assets/663603c8-d481-4f1b-b969-f077253f19fe)
+![image](https://github.com/user-attachments/assets/2516c567-dbae-463e-819d-138851eb3ac4)
+
+
+Entering a key that is already present will exchange the two key's position
+
+![image](https://github.com/user-attachments/assets/331959e7-afbc-4efc-acbd-41209be4d919)
+![image](https://github.com/user-attachments/assets/e030439d-8813-406a-ae3c-068b4fd7c27d)
+
+
