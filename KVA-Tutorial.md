@@ -73,4 +73,7 @@ To unhighlight a key, we do the same with the Unhighlight function.
 
 ![image](https://github.com/user-attachments/assets/bf23bf15-ef75-4cb3-996b-2a101f02f946)
 
+## Customization
+It is possible to customize the feedback colours by going into the BP_KVA_Keys blueprint and searching for the variables section.
 
+![image](https://github.com/user-attachments/assets/06f4ed61-1f7b-4568-9e8c-1f17cdd83fd4)
