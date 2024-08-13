@@ -93,6 +93,10 @@ it will open another level where the cubes are displayed. Clicking on a cube and
 
 (**ADD IMAGE AFTER FIXING NONE KEYS)
 
+*Changing the return button destination will be required
+
+![image](https://github.com/user-attachments/assets/97517097-a922-4f26-9e9a-4143f87e7a14)
+
 The other major option is the one to change the cube layout.
 This is another level where the keys are displayed in front of the camera. Clicking on a key will select it and display the key change prompt.
 
@@ -111,4 +115,9 @@ Once all the changes are made, pressing the "save" button will save the config t
 If a layout file is found during the cube spawn, it will load it
 
 ![image](https://github.com/user-attachments/assets/337a7e42-7db9-4056-937d-d389359adb08)
+
+*It is important to note that the return button will need to have it's destination change according to your game
+
+![image](https://github.com/user-attachments/assets/97517097-a922-4f26-9e9a-4143f87e7a14)
+
 
