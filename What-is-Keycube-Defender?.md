@@ -129,10 +129,16 @@ It is a display of the keys where clicking on one opens the prompt to modify it'
 
 ![image](https://github.com/user-attachments/assets/2fe725c3-e72e-4bb8-be92-09cad2cfc762)
 
+2. Modify the layout file
+This is a bit more complicated. Once a layout is saved, it is written as a text file where every line is a key.
 
+If we are to look at the cube, this is how it would be represented : 
 
+![image](https://github.com/user-attachments/assets/cb9c307c-b08a-4247-a870-4f5a012a0182)
 
+Special keys are written as words (ex : Semicolon)
 
+* This file can be found in game folder -> KeycubeDefender -> Content -> InputLayout.txt
 
 
 
