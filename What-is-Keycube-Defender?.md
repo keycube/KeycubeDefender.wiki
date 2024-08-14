@@ -140,5 +140,16 @@ Special keys are written as words (ex : Semicolon)
 
 * This file can be found in game folder -> KeycubeDefender -> Content -> InputLayout.txt
 
+### Choice of cube
+
+The cube options also include a way to choose which cube will be displayed. This way, the user can choose between front facing and back facing keys.
+The cube selected is saved using Unreal's save system, so the choice will stay between sessions.
+
+The choice is done simply by clicking on one of the two. The selected cube will be highlighted and saved.
+
+![image](https://github.com/user-attachments/assets/86b74652-b87e-4c95-b2f0-46c872210103)
+
+
+
 
 
