@@ -1,5 +1,84 @@
+
+![image](https://github.com/user-attachments/assets/edcc0162-d491-43ad-8bd1-c4937ffb07ff)
+
 Keycube Defender is a game made with Unreal Engine 5. The game has the purpose teaching people how to use the Keycube, a new input system for computers design to allow usage while in movement to fight against a sedentary lifestyle. 
 
 Keycube Defender is a spelling game where the player must use the Keycube to defeat spaceships trying to invade CubeTown. To destroy those invaders and protect the town, the player must spell the words on the ships. 
 
-The game gets progressively harder, with bigger ships appearing more and more and with their speed getting higher and higher. Both dexterity and a good grasp of the Keycube’s layout, which develops during the game, will be necessary in order to achieve victory.
+The game gets progressively harder, with bigger ships appearing more and more and with their speed getting higher and higher. Both dexterity and a good grasp of the Keycube’s layout, which develops during the game, will be necessary in order to protect the city!
+
+# Precisions on the game's systems
+
+### The game
+
+The game itself is fairly simple to get a grasp of. Launching the main game will put you in the middle of the ship's invasion
+
+![image](https://github.com/user-attachments/assets/fa1a522f-cd55-4a62-961c-37af0e1ad0f6)
+
+To progress trough the waves, the player has to destroy every ships of the current wave by typing the word associated with them.
+
+### Waves
+
+Waves are managed and created during the game, making it "infinite".
+
+Progressing trough the waves, ships will spawn according to some simple math (explained in the ship section). 
+The spawn time and speed multiplicators of the ships will be adjusted according to this : BaseSpeed * ( 1 + (waveIndex / Dampener)). This way, the ships themselves will get progressively harder to deal with due to their faster spawn time and speed.
+
+![image](https://github.com/user-attachments/assets/c2716862-5158-443f-923c-00ebcc0b666f)
+
+
+### Ships
+
+As the game goes on, other tiers will also appear, making the game a bit harder every wave
+
+![image](https://github.com/user-attachments/assets/cef361a9-2402-4c23-aeb8-7de902eb117c)
+
+There are three types of ships, each having a slight difference
+
+Tier 0 ships are faster than the other ships, but they also have the least amount of letters. They also are the ones that will spawn the most often, with the wave number being the amount of them that will spawn this wave. They are usually the ones that needs to be focused first due to their speed and numbers
+
+![image](https://github.com/user-attachments/assets/d311dcba-5be5-42a8-b751-75ba210e3481)
+
+Tier 1 ships are a middle ground. The are a bit slower than tier 0 ones, but they have access to bigger words. There are 0.4 x the wave number amounts of them in each waves, making them appear a bit less than the tier ones. They can be easily managed since they are not as fast as tier 0 ships and are slightly slower, but mixed with the numbers of tier 0's, they can be hard to manage if left unchecked for too long.
+
+![image](https://github.com/user-attachments/assets/ca73c074-9b30-42c0-8a5c-43cb61cde404)
+
+Tier 2 ships are the bulky type. They are slow, but the have access to the biggest words. There are only 0.2 x the wave number amounts of them in each waves, making them the lowest in numbers during waves and not spawning before wave 5. Due to it's low speed, this ship is easy to manage during the early waves since you have time to manage the faster ships first, but as waves progresses, it becomes more dangerous to ignore them for too long. Their longer words make them harder to deal with last second compare to the other tiers, but it also makes them take more time to deal with early, leaving more space for the other ships to advance.
+
+![image](https://github.com/user-attachments/assets/137d9f4e-6e16-491c-9e21-50aca3410715)
+
+
+### Targetting
+
+While typing, ships are targeted. 
+
+The main target (red marker and blue text) is selected according to the letter typed and to which ship with that letter is the lowest. The main target will not loose it's word progression if the wrong letter is typed.
+
+The others will be marked as "alt" targets (orange marker and yellow text). They will loose their progression if an input not associated to them is pressed. (It is normal to loose those targets often as they are not meant to be the one the player is currently focused on). If a primary target is destroyed and some alt targets still have progression on them, the lowest ship will become the main target.
+
+Destroying alt targets at the same time as a main, or still having an alt target when the main one is destroyed will result on a combo. The point system, which the combo is a part of, will be explained later.
+
+![image](https://github.com/user-attachments/assets/f6c106e5-5370-48d3-b490-b9b896bef254)
+
+### Point system
+
+The point system is how the game adds the points of the player. A few factors impact how many points someone will get like making a combo or by keeping the multiplicator up. The base score is affected by the correct letters typed and the destruction of ships. The multiplicators will then be applied to those base points.
+
+Here is the basic math of how the score is added : Score += Base Points * (Score Multiplicator * ( 1 + Combo))
+
+A combo is when a ship is destroyed while another ship has the main target OR when the main target ship is destroyed and is given to an alt target that already had progression on it's word. 
+Using combos is the most efficient way to accumulate a lot of points fast since it multiplies by 1 + combo the score already multiplied by the multiplicator. Keeping a combo up is hard since not meeting these requirement will reset it. The random words given to the ships makes it even harder to accumulate a good combo since there is no patterns of words to follow.
+
+The multiplicator is like a rhythm game's combo bar. It fills up a bar and, once filled, gives a + 1x multiplicator to all the points earned from that point. If a wrong input is done, this multiplicator will reset back to 1 and the bar will need to be filled again.
+An input is considered wrong only if no ships have that input as their next letter.
+
+![image](https://github.com/user-attachments/assets/8f4286fc-c2b4-446f-90b7-cf9a3a7636cd)
+*Score in green, combo in red and multiplicator in yellow
+
+
+
+
+
+
+
+
