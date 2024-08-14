@@ -76,6 +76,36 @@ An input is considered wrong only if no ships have that input as their next lett
 
 *Score in green, combo in red and multiplicator in yellow
 
+# Options
+
+
+
+
+
+
+# Typing test
+ A typing test is integrated in the game. This test gives 5 sentences to complete and shows you the words per minute and the error rate. The result showed in the test is the average, but an csv document can be found which contains the stats for each of the sentences.
+
+![image](https://github.com/user-attachments/assets/f3e5943e-07ed-4607-8fc7-f811eab3d412)
+
+![image](https://github.com/user-attachments/assets/d677be4e-db56-46f6-96e7-236c4a6220dd)
+
+During the test, the good letters imputed will be displayed in green, the bad in red and the current will be white and underlined.
+
+![image](https://github.com/user-attachments/assets/82939e03-d05d-4fb5-a719-331938251692)
+
+As the UI says, pressing enter will prompt the next sentence and display the updated average stats
+
+![image](https://github.com/user-attachments/assets/bf533369-b3a6-471e-a60d-43ad35b3994a)
+
+Once the test is over, the player will see his stats and be asked to return to the main menu
+
+![image](https://github.com/user-attachments/assets/3d016cf8-5c4d-4f92-991c-18a5ffe57a79)
+
+* The file containing the stats can be found in the game folder -> KeycubeDefender -> Content -> TypingStats.csv
+
+* * **WARNING** If a new build is added, please note you will need to add a text file named "phrases.txt" in the game folder -> KeycubeDefender -> Content. Not adding this file will cause an error and a crash due to the sentences needed being missing
+
 
 
 
