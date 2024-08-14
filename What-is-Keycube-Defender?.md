@@ -106,6 +106,26 @@ Once the test is over, the player will see his stats and be asked to return to t
 
 * * **WARNING** If a new build is added, please note you will need to add a text file named "phrases.txt" in the game folder -> KeycubeDefender -> Content. Not adding this file will cause an error and a crash due to the sentences needed being missing
 
+# The cube
+
+The cube itself is a plugin. The KVA plugin was created with this game to allow the usage of a visual representation of the keycube.
+
+Here are some of it's useful functionality
+
+### Cube options
+The cube has a few options that can be customized to the player's taste. These options include hiding the cube, disabling the rotation, inverting the rotation and multiple options to enable or disable highlight
+
+![image](https://github.com/user-attachments/assets/2b5006b3-7de7-4730-968d-625b4d1e9742)
+
+
+### Cube Layout
+
+In the cube's options, it is possible to modify the layout of the cube. There are two ways to do so : 
+
+1. Use the in-game cube layout tool.
+It is a display of the keys where clicking on one opens the prompt to modify it's linked letter.
+
+![image](https://github.com/user-attachments/assets/735bfb9b-edee-4202-8981-5673e8797677)
 
 
 
