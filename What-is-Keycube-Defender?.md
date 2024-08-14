@@ -72,7 +72,8 @@ Using combos is the most efficient way to accumulate a lot of points fast since 
 The multiplicator is like a rhythm game's combo bar. It fills up a bar and, once filled, gives a + 1x multiplicator to all the points earned from that point. If a wrong input is done, this multiplicator will reset back to 1 and the bar will need to be filled again.
 An input is considered wrong only if no ships have that input as their next letter.
 
-![image](https://github.com/user-attachments/assets/8f4286fc-c2b4-446f-90b7-cf9a3a7636cd)
+![image](https://github.com/user-attachments/assets/0d01410e-bd23-4e73-af12-958991d2e5f2)
+
 *Score in green, combo in red and multiplicator in yellow
 
 
