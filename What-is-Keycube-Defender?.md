@@ -127,6 +127,9 @@ It is a display of the keys where clicking on one opens the prompt to modify it'
 
 ![image](https://github.com/user-attachments/assets/735bfb9b-edee-4202-8981-5673e8797677)
 
+![image](https://github.com/user-attachments/assets/2fe725c3-e72e-4bb8-be92-09cad2cfc762)
+
+
 
 
 
