@@ -5,18 +5,23 @@ This is the class for each individual keys on the cube. Each keys handle their o
 
 ### KeyPressed_Keys()
 Gives the visual feedback of the key being pressed and gives it the pressed state
+It overrides the highlight state
 
 ### KeyReleased_Keys()
 Gives the visual feedback of the key being released and removes the pressed state from it
+If the highlight state is still present, it will highlight it back
 
 ### HighlightKey()
 Gives the visual feedback of the key being highlighted and gives it the highlight state
+The feedback will not be visible if the key is pressed, but the state will still be applied
 
 ### KeyReleased_Keys()
 Gives the visual feedback of the key being unhighlighted and removes the highlight state from it
+If the key is pressed when this function is called, it will only remove the highlighted state
 
 ### ChangeKey(FKey NewKey)
-Changes the key's associated input
+Changes the key's associated input and updates the visual associated with it by getting the FName of the key
+If the key is declared as "None", the same will be done, but the visual will be replaced by an empty string
 
 # CubeVisual
 This is the core of the plugin. It is the visual representation of the cube, which handles the game events and tells the keys to trigger their feedback
