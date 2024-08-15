@@ -91,7 +91,7 @@ One of the major option is the one to change the cube type. For now, there are 2
 
 it will open another level where the cubes are displayed. Clicking on a cube and pressing "confirm" will set this cube as the one to spawn.
 
-![image](https://github.com/user-attachments/assets/726f199a-75e2-4aa5-9116-6dd577a14e4f)
+![image](https://github.com/user-attachments/assets/de7a88a6-8195-4b32-b102-3c30ac1ba9d1)
 
 *Changing the return button destination will be required
 
