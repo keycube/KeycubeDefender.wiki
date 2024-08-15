@@ -8,19 +8,19 @@ Gives the visual feedback of the key being pressed and gives it the pressed stat
 It overrides the highlight state
 
 ### KeyReleased_Keys()
-Gives the visual feedback of the key being released and removes the pressed state from it
+Gives the visual feedback of the key being released and removes the pressed state from it<br>
 If the highlight state is still present, it will highlight it back
 
 ### HighlightKey()
-Gives the visual feedback of the key being highlighted and gives it the highlight state
+Gives the visual feedback of the key being highlighted and gives it the highlight state<br>
 The feedback will not be visible if the key is pressed, but the state will still be applied
 
 ### KeyReleased_Keys()
-Gives the visual feedback of the key being unhighlighted and removes the highlight state from it
+Gives the visual feedback of the key being unhighlighted and removes the highlight state from it<br>
 If the key is pressed when this function is called, it will only remove the highlighted state
 
 ### ChangeKey(FKey NewKey)
-Changes the key's associated input and updates the visual associated with it by getting the FName of the key
+Changes the key's associated input and updates the visual associated with it by getting the FName of the key<br>
 If the key is declared as "None", the same will be done, but the visual will be replaced by an empty string
 
 # CubeVisual
@@ -37,8 +37,16 @@ Also make the cube rotate to better display the key if the option to rotate it i
 Fills a map of the keys (by face and rows).
 This is used in the blueprint to specify which key object is where on the cube. It is used to load the key layout later.
 
+![image](https://github.com/user-attachments/assets/cc4fb736-b1b3-4f9b-8daf-e09e9b88f3aa)
+
 ### SaveKeyMatrix()
-Saves the keys within the matrix to a text file, allowing the share and the loading of a custom key layout.
+Saves the keys within the matrix to a text file, allowing the share and the loading of a custom key layout. The keys are saved line by line and faces by faces, so the 16 first letters will be on the face 0 and the 16 others will be on the face 1<br>
+
+
+
+The saved matrix can be found in the game folder -> KeycubeDefender -> Content -> InputLayout.txt <br>
+
+* How to change those keys and use the file is explained in the KVA tutorial section
 
 ### ChangeKey(AKVA_Keys* ChangingKey, FKey NewKey)
 Changes the specified key to another one. If the new key is already present, we make them exchange positions
