@@ -120,25 +120,15 @@ The cube has a few options that can be customized to the player's taste. These o
 
 ### Cube Layout
 
-In the cube's options, it is possible to modify the layout of the cube. There are two ways to do so : 
+In the cube's options, it is possible to modify the layout of the cube. There are two ways to do so, but only the in-game will be shown here.
+The two ways are to use the in-game layout tool or to manually go change the layout save file (explanation on how to use that will be in the tutorial section of the KVA plugin)
 
-1. Use the in-game cube layout tool.
+**Using the in-game cube layout tool.**
 It is a display of the keys where clicking on one opens the prompt to modify it's linked letter.
 
 ![image](https://github.com/user-attachments/assets/735bfb9b-edee-4202-8981-5673e8797677)
 
 ![image](https://github.com/user-attachments/assets/2fe725c3-e72e-4bb8-be92-09cad2cfc762)
-
-2. Modify the layout file
-This is a bit more complicated. Once a layout is saved, it is written as a text file where every line is a key.
-
-If we are to look at the cube, this is how it would be represented : 
-
-![image](https://github.com/user-attachments/assets/cb9c307c-b08a-4247-a870-4f5a012a0182)
-
-Special keys are written as words (ex : Semicolon)
-
-* This file can be found in game folder -> KeycubeDefender -> Content -> InputLayout.txt
 
 ### Choice of cube
 
