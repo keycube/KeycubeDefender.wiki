@@ -42,7 +42,7 @@ This is used in the blueprint to specify which key object is where on the cube. 
 ### SaveKeyMatrix()
 Saves the keys within the matrix to a text file, allowing the share and the loading of a custom key layout. The keys are saved line by line and faces by faces, so the 16 first letters will be on the face 0 and the 16 others will be on the face 1<br>
 
-
+![image](https://github.com/user-attachments/assets/cb9c307c-b08a-4247-a870-4f5a012a0182)
 
 The saved matrix can be found in the game folder -> KeycubeDefender -> Content -> InputLayout.txt <br>
 
@@ -58,16 +58,16 @@ Returns the key at the specified position in the matrix
 Fill the map of association between the inputs and the keys on the cube
 
 ### LoadKeyMatrix()
-If a saved input file is present, loads the key matrix specified in it
+If a saved input file is present, loads the key matrix specified in it. If there is no saved matrix, the default cube layout will stay
 
 ### RotateCube(FKey KeyToFace)
-Sets the cube to rotate to better show the specified key
+Sets the cube to rotate to better show the specified key. It uses the direction of the key compared to the center of the cube. The rotation can also be affected by the rotation options and by the rotation specified in the cube's variables
 
 # CubeSpawner
 The cube spawner is used to spawn the right type of cube specified in the settings.
 
 ### FetchCubeType()
-Goes in the saved options to fetch the type of cube selected.
+Goes in the saved options to fetch the type of cube selected. If no cube has been set in the settings, the default one (specified in the cube's variables) will be returned
 
 ### ChangeCubeType()
 Spawns the cube type that was fetched in the **FetchCubeType()** function
