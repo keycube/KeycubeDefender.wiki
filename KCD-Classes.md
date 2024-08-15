@@ -1,76 +1,84 @@
-This is a compendium of the game's classes and what they do. For a tutorial on how to use them, please go to the tutorial section [WIP]
+This is a compendium of the game's classes and what they do. For a tutorial on how to use them, please go to the tutorial section
 
 # Letters
-The letters are a simple actor with a sprite which the ships used to visually represent the words.
+The letters are a simple actor with a sprite which the **ships** use to visually represent the words. It also handles the change in it's visuals when the appropriate function is called
 
 ### SetSprite()
-Gets a sprite from the ** GetSpriteFromTable()** function and applies it to the actor’s sprite component.
+Gets a sprite from the **GetSpriteFromTable()** function and applies it to the actor’s sprite component.
 
 ### GetSpriteFromTable()
-Uses the actor’s current letter variable to fetch a sprite from a DataTable
+Uses the actor’s current letter variable to fetch a sprite from the sprites data table (set in the variables).
 
 ### ToHex(FString letter)
-Returns the hex code of the letter, making it possible to fetch symbols from the data table
+Returns the hex code of the letter, making it possible to fetch symbols from the data table.
 
 ### SetLetter(FName Letter)
-Sets the actor’s current letter variable
+Sets the actor’s current letter variable. Once the letter variable is set, it also updates the sprite.
 
 ### Highlight() / Unhighlight() / PrimaryTargetHighlight() / Hide()
-Changes the sprite component’s color to visually show the state of the letter.
+Changes the sprite component’s colour to visually show the state of the letter.
 
 # LetterAssociation
-Struct to associate a letter to a sprite
+Data struct to associate a letter to a sprite. It is used to create the data tables used in the **letter** class.
 
 
 # Ship
 The ships are the enemy in the game. They use a projectile movement to have a constant forward speed, sprites to visually represent if they are targeted and a holder where the letters are going to be attached as child actors.
-### Initialize()
-Sets the base variables that needs to be applied before the ship is fully spawned
 
 ### Initialize(FString NewWord, int NewWordIndex, float SpeedModifier)
-Sets the ship's parameters
+Sets the ship's parameters. Used during the deferred spawn of the actor in the **SpawnShip** function of the **Lane** class.
 
 ### SetWord(FString Word)
-Sets the word associated to this ship, calls the function to spawn the letters and sets the next letter to be targeted to the 1st one in the list
+Sets the word associated to this ship, calls the function to spawn the letters and sets the next letter to be targeted to the 1st one in the list.
 
 ### EditDistance()
-Distance between what was written and the required word
+Distance between what was written and the required word.
 
 ### SpawnLetters()
 Sets the size of the letters background and spawn them at an equal distance from one another, using the middle of the letter’s holder as a reference point to set the locations. Also registers the letters as child components of the ship.
 
 ### Untargeted()
-Resets the state of the letters and the target markers.
+Resets the state of the letters and the target markers. It also resets the word's progression.
 
 ### Hit(FName Letter)
-Checks if the letter given results in a good or a bad hit. If it results in a good hit, it advances the current letter index (index that tells which letter is next to be hit) to the next one or launches the destroy sequence if it was the last. It also highlights the letter at that new index. Also gives Primary and secondary target feedback
+Checks if the letter given results in a good or a bad hit. If it results in a good hit, it advances the current letter index (index that tells which letter is next to be hit) to the next one or launches the destroy sequence if it was the last. It also highlights the letter at that new index. Also gives Primary and secondary target feedback.
 
 ### ShipDestroyed()
 Broadcasts the event for the destruction of this ship (used in other classes) and gives feedback of the ship’s destruction.
 
 ### SetShipSpeed(float Modifier)
-Sets the speed of the ship.
+Sets the speed of the ship (base speed x Modifier).
 
 ### SetMainTarget
-Applies modifications when this ship becomes the main target (markers appear and the ship is placed on top of the other ones so it is never hidden)
+Applies modifications when this ship becomes the main target (markers appear and the ship is placed on top of the other ones so it is never hidden).
  
 # LaneHolder
 Actor that spawns and hold the lanes. Also takes care of the ship crashing event.
 
 ### SpawnLanes()
-Spawns the lanes according to the map width and height specified in the variables
+Spawns the lanes according to the map width, height and numbers of lanes to spawn specified in the variables.
 
 ### FillLanes()
-Fill the lane holder list of lanes
+Fill the lane holder's list of lanes.
 
-### OnOverlap(AActor* MyActor, AActor* OtherActor)
-Handles the overlap event and calls the **CityDestroy()** function. Also broadcasts the event of the city's destruction
+### OnBoxBeginOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+Handles the overlap event of the end game hitbox and calls the **CityDestroy()** function. Also broadcasts the event of the city's destruction
+
+### OnProximityBeginOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+Handles the overlap event of the proximity hitbox. Once this is triggered, the ship that triggered it will be added to a list. A looping timer will then be triggered if it wasn't already, calling the **UpdateVisualLine** function every 0.2s.
+
+###  UpdateVisualLine()
+This function updates the visual representation of the end game line according to the distance between that line and the closest ship in the proximity list. The closer the ship gets, the faster the visual line will blink and the brighter it will get. <br>
+The main reason why it is not called in the tick is because it isn't all that useful to call it so often. We also do not need to do a verification or update it every frame if no ships are in proximity. Putting the function in a looping timer allows us to control when it updates.
+
+### ShipDestroy(AKCD_Ship* DestroyedShip)
+This function is bound to the destruction event of all the ships in the proximity list. When it is called, it removes that ship from the list. If it was the last one, it stops the update of the visual line and hides it.
 
 ### CityDestroy()
-Feedback of the city's destruction. Calls the **SpawnExplosion(FVector Location, int OffsetIndex)** function
+Feedback of the city's destruction. Calls the **SpawnExplosion(FVector Location, int OffsetIndex)** function with a delay for better visuals. This function is called a number of time according to the width of the map specified in the variables (one for every 350 units of width). 
 
 ### SpawnExplosion(FVector Location, int OffsetIndex)
-Spawns explosions
+This function will spawn explosions in pair (since the offset is the same for the two, one is positive and the other is negative) according to the point of origin and an offset on the Y axis.
 
 
 # Lane
@@ -80,7 +88,7 @@ A lane is a point where the ship can spawn. They are dynamically spawned at the 
 This function is what handles the spawning of the ship. It uses a deferred spawn for the ship blueprint it was fed with and initializes it with the other variables the function received (the word, the index of this word and the speed modifier). Once the ship’s parameters are set, it finishes the ship’s spawning process.
  
 # WaveManager
-The WaveManager class handles the wave data and the wave itself. It generates the wave data from the current wave number and some simple math for each wave and uses the info to spawn the ships required and with the data they need. It also handles the list of ships alive, a way to get those ships and the handling of the list of available words
+The WaveManager class handles the wave data and the wave itself. It generates the wave data from the current wave number and some simple math for each wave and uses the info to spawn the ships required and with the data they need. It also handles the list of ships alive, a way to get those ships and the handling of the list of available words.
 
 ### BeginPlay()
 Collects data that will be required during the game like the game mode and the LaneHolder. Also launches the first wave.
