@@ -4,7 +4,7 @@ KVA (Keycube Visual Aid) is an Unreal engine plugin that adds a visual aid for t
 This is the class for each individual keys on the cube. Each keys handle their own state (pressed, highlight, normal).
 
 ### KeyPressed_Keys()
-Gives the visual feedback of the key being pressed and gives it the pressed state
+Gives the visual feedback of the key being pressed and gives it the pressed state <br>
 It overrides the highlight state
 
 ### KeyReleased_Keys()
