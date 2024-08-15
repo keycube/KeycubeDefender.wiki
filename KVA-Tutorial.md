@@ -91,7 +91,7 @@ One of the major option is the one to change the cube type. For now, there are 2
 
 it will open another level where the cubes are displayed. Clicking on a cube and pressing "confirm" will set this cube as the one to spawn.
 
-(**ADD IMAGE AFTER FIXING NONE KEYS)
+![image](https://github.com/user-attachments/assets/726f199a-75e2-4aa5-9116-6dd577a14e4f)
 
 *Changing the return button destination will be required
 
@@ -116,7 +116,15 @@ If a layout file is found during the cube spawn, it will load it
 
 ![image](https://github.com/user-attachments/assets/337a7e42-7db9-4056-937d-d389359adb08)
 
-*It is important to note that the return button will need to have it's destination change according to your game
+It is also possible to change the layout manually in the file. Once a layout is saved, it is written as a text file where every line is a key.
+
+If we are to look at the cube, this is how it would be represented : 
+
+![image](https://github.com/user-attachments/assets/cb9c307c-b08a-4247-a870-4f5a012a0182)
+
+Special keys are written as words (ex : Semicolon)
+
+* This file can be found in game folder -> KeycubeDefender -> Content -> InputLayout.txt
 
 ![image](https://github.com/user-attachments/assets/97517097-a922-4f26-9e9a-4143f87e7a14)
 
