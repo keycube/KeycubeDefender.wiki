@@ -273,16 +273,16 @@ Fetches a random sentence in the sentence file. If the sentence was already used
 * **A minimum number of sentences in the file matching the number of required sentences to type is required.**
 
 ### WriteStats(FString RowName, FKCD_TypingStats Stat)
-Writes the specified stat to the stat file
+Writes the specified stat to the stat file (**game folder -> KeycubeDefender -> Content -> TypingStats.csv**)
 
 ###TestOver()
 Writes the average stats of the test, broadcasts the end of the test and destroy the actor
 
 ### HighlightCurrent()
-Highlight the current letter on the cube
+Tell the cube to highlight the current letter
 
 ### UnhighlightCurrent()
-Removes the highlight of the current letter on the cube
+Tells the cube to remove the highlight of the current letter
 
 ### KeyPress(FKey KeyParam)
 Tells the cube to send the typing feedback on the letter
