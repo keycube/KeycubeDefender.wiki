@@ -82,7 +82,7 @@ This function will spawn explosions in pair (since the offset is the same for th
 
 
 # Lane
-A lane is a point where the ship can spawn. They are dynamically spawned at the beginning of the game from the LaneHolder. Positions and number of those lanes are set in the LaneHolder as well . They also handle the spawning of the ships at their location.
+A lane is a point where the ship can spawn. They are dynamically spawned at the beginning of the game from the LaneHolder. Positions and number of those lanes are set in the LaneHolder as well . They also handle the spawning of the ships at their location when the wave manager requires it.
 
 ### SpawnShip(TSubclassOf<AKCD_Ship> Ship, int WordIndex, FString Word, float SpeedModifier)
 This function is what handles the spawning of the ship. It uses a deferred spawn for the ship blueprint it was fed with and initializes it with the other variables the function received (the word, the index of this word and the speed modifier). Once the ship’s parameters are set, it finishes the ship’s spawning process.
@@ -97,51 +97,36 @@ Collects data that will be required during the game like the game mode and the L
 The EndPlay function has been implemented to stop all timers at the end of the game so events wouldn’t be called after the object’s destruction
 
 ### PrepareShip(int ShipTier)
-Fetches an available word in the words data table and mark in as unavailable. Once a word is found, we get a random lane from which the ship will be spawned. We then tell this lane to spawn the ship with our data, which returns a reference to the ship that we add to the list of ships alive. We subscribe to the ship’s destruction event and broadcast the ShipSpawn event to notify the other classes.
+Fetches an available word in the words data table and mark in as unavailable. Once a word is found, we get a random lane from which the ship will be spawned. We then tell this lane to spawn the ship with our data, which returns a reference to the ship that we add to the list of ships alive. We subscribe to the ship’s destruction event and broadcast the ShipSpawn event to notify the other classes. <br>
+
+* If no words is found during this phase, the requested ship will be spawned.
 
 ### NextWave()
-Advances the current wave index, generates the next wave data and sets up a timer to launch the PlayWaveSequence() in a loop after some time.
+Advances the current wave index, generates the next wave data and sets up a timer to launch the PlayWaveSequence() in a loop after some time. The timer of the loop will be set to the spawn time of the ships for this wave.
+
 ### PlayWaveSequence()
 Uses the CurrentWaveData to send which ship is to be spawned to the PrepareShip function. The ship's tier is randomly selected in the possible tiers of the wave, the number of ships to spawn of the tier chosen is then decremented.
 
 ### GenerateWaveData(int waveIndex)
-Generates data for the requested wave. Data is determined by values from LikelihoodValues and base data + dampener for speed and spawn time
+Generates data for the requested wave. Data is determined by values from LikelihoodValues for the number of ships and base data + dampener for speed and spawn time
 
 ### RemoveShip(AKCD_Ship* Ship)
-Removes the ship from the list of ships alive and sets the word it was using as available. Once the last ship has been removed, it calls the next wave
+Removes the ship from the list of ships alive and sets the word it was using as available. Once the last ship has been removed, it calls the next wave after a small delay.
 
 ### FetchRandomLane()
 Returns a random lane from the LaneHolder
 
 ### GameFinished()
-Called when the game is finished
+Called when the game is finished. It calls AverageStats().
 
 ### AverageStats()
-Makes an average of the stats of the game.
+Makes an average of the stats of the game and sends them to the ** WriteStats()** function.
 
 ### WriteStats(FString RowName, FKCD_TypingStats Stat)
-Writes the specified stats to a file
+Writes the specified stats to the **Result.csv** file.
 
 ### GetValidShips(FName Letter)
-Returns a list of every valid ship who’s next letter to hit is the one we seek.
- 
-# Keys
-The Keys class is a class that handles the individual keys on the cube. They only handle the visual parts.
-
-### BeginPlay()
-Sets the key’s letter and the dynamic material
-
-### KeyPressed_Keys()
-Changes the color of the key and change it into a “held down” state
-
-### KeyReleased_Keys()
-If the key has the highlight state, highlight it, otherwise, return it to its base color.
-
-### HighlightKey()
-If the key is not held down, changes the color of the key to a highlighted color
-
-### UnhighlightKey()
-If the key is hot held down, return it to its base color.
+Returns a list of every valid ship who’s next letter to hit is the one we seek. A valid ship is a ship that is not in the "destroyed" state.
  
 # Cube
 The cube is the player pawn of this game. It handles player inputs and what they do in the game world. It is also what manages the targeting system and the points.
@@ -163,14 +148,18 @@ If it isn’t the primary target, removes the ship from the targets list and uns
 
 ### TranslateKeys(TArray<FName> KeysToTranslate)
 Takes the FName of the letters and translates them to FKeys
+
 ### UpdateHighlight()
 We fetch the possible letters to hit from the target list and then use the keys TMap association to highlight the matching keys. We also check if a key is no longuer present in the KeysToHighlight and call a function to unhighlight them.
 
 ### FindPrimaryTarget()
-Checks the list of possible targets and sets the lowest one (closest to the city) as the primary target.
+Checks the list of possible targets and sets the lowest one (closest to the city) as the primary target. Only done after a good input.
 
 ### ShipDestroyed(AKCD_Ship* Ship)
 Called when a ship is destroyed. Adds score and removes the ship from the target list.
+
+### VerifyCubeVisual()
+Verifies that the cube visual is present and tries to fetch it again if it isn't. Returns whether it could find it or not.
 
 ### HighlightKeys(TArray<FKey> keysToHighlight)
 Gives the highlight visual feedback and fills the HighlightedKeys list
@@ -267,7 +256,7 @@ Divides the sentence in an array of letters and stores them in the LettersInstan
 Tries to type the next letter and returns if the hit was successful. Also handles a part of the stats since this is where the inputs are used
 
 ### Backspace()
-Deletes the last character entered
+Deletes the last character entered and add a symbol (~) in the **TotalTypeInput** stat to represent a backspace
 
 ### EditDistance()
 Distance between the wanted sentence and what was written
@@ -279,7 +268,9 @@ Divides the sentence into individual words. Makes the handling of the sentence s
 Gathers the stats of this sentence for the data file and calls the write function for it. End the test if the required amount of sentences were completed. If not, starts a new sentence and broadcast the completion of the sentence.
 
 ### FetchNewSentence()
-Fetches a random sentence in the sentence file
+Fetches a random sentence in the sentence file. If the sentence was already used, tries again with the next one. <br>
+
+* **A minimum number of sentences in the file matching the number of required sentences to type is required.**
 
 ### WriteStats(FString RowName, FKCD_TypingStats Stat)
 Writes the specified stat to the stat file
