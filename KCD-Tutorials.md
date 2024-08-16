@@ -1,3 +1,6 @@
+## IMPORTANT NOTICE
+If you plan on making a new build, please note that the text file containing the list of phrases has to be manually placed in the content file of the build (**game folder -> KeycubeDefender -> Content -> phrases.txt**)
+
 # Add or modify a list of words
 The WordBank is where the list of words usable by the ships are stored. It is divided in 3 lists of strings, one for each ships tier This allows for a quick change in the words used.
 
