@@ -25,8 +25,17 @@ The typing test relies on a list of sentences from which the test pulls sentence
 ![image](https://github.com/user-attachments/assets/f0c7c03f-92c9-4216-8bcc-e66c56cc7acd)
 ![image](https://github.com/user-attachments/assets/905e2818-0f9f-4e04-ad32-3b8a3dc13fca)
 
+# New user for the typing test
+Test data are collected during the game. These datas are to be used to see the progression of a user using this game. In order to separate a new user, a function was added to create a random user tag (making the person and the data harder to link together). This function can be seen in the main menu of Keycube Defender. <br>
+
+* Please note that the file will still be created if no new user are written and there is no file, but no user tag will be added.
+
+![image](https://github.com/user-attachments/assets/c3c6e069-fb9f-47ec-88bd-35c726692d27)
+![image](https://github.com/user-attachments/assets/4d943aa0-a9a4-4411-bf5b-4dca7af2f258)
 
 
+# Get and use the collected data
+The collected data is gathered in both the **game folder -> KeycubeDefender -> Content -> ShipStats.csv** (for the ship game) and the **game folder -> KeycubeDefender -> Content -> TypingStats.csv** (sentences) files. After accessing those files, the result can be fetched.
 
 
 
