@@ -18,6 +18,8 @@ Once this new WordBank is created and filled, we must change it in the WaveManag
 
 # Add or modify the sentence list
 
+* **WARNING : A minimum number of sentences in the file matching the number of required sentences to type is required.**
+
 The typing test relies on a list of sentences from which the test pulls sentences. This list can be accessed in the **game folder -> KeycubeDefender -> Content -> phrases.txt**. Every line is a possible sentence from which the game will randomly select. To change or modify this list, either replace the current one with a new one using the same name or simply open the current file in a text editor and modify it.
 
 ![image](https://github.com/user-attachments/assets/f0c7c03f-92c9-4216-8bcc-e66c56cc7acd)
