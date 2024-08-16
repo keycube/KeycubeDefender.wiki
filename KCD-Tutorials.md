@@ -35,7 +35,14 @@ Test data are collected during the game. These datas are to be used to see the p
 
 
 # Get and use the collected data
-The collected data is gathered in both the **game folder -> KeycubeDefender -> Content -> ShipStats.csv** (for the ship game) and the **game folder -> KeycubeDefender -> Content -> TypingStats.csv** (sentences) files. After accessing those files, the result can be fetched.
+The collected data is gathered in both the **game folder -> KeycubeDefender -> Content -> ShipStats.csv** (for the ship game) and the **game folder -> KeycubeDefender -> Content -> TypingStats.csv** (sentences) files. After accessing those files, the result can be used directly due to them being in a csv format.
+
+* Shipstats
+![image](https://github.com/user-attachments/assets/55ca53a7-d2e4-4a6e-b739-56167166e582)
+
+* TypingStats
+![image](https://github.com/user-attachments/assets/e54821d6-0b6e-423d-b689-07b889695c3c)
+
 
 
 
